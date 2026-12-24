@@ -5,7 +5,7 @@ Where your work is kept, how to recover it and how to take it to other programs.
 In the **Rabisco** folder, inside your user folder. Each document is an `.rbsc` file with the name you gave it. Copy it, move it or keep it on another disk like any other file, with Rabisco closed.
 
 ## Saving
-Rabisco saves every change by itself. **Save** ([[Ctrl+S]]) is there for people who like to be sure, and **File > Save as…** creates a copy.
+Rabisco saves every change by itself. The notice next to the document name shows **Saved** once the last change is on the disk. **Save** ([[Ctrl+S]]) is there for people who like to be sure, and **File > Save as…** creates a copy.
 
 If the program or the computer shuts down halfway, the library offers recovery when you open it again.
 
@@ -15,7 +15,7 @@ While you edit, Rabisco makes a copy every 10 minutes and keeps the two most rec
 > These copies stay on the same computer. To protect yourself from loss or a broken disk, keep a copy somewhere else too.
 
 ## Bring in an image
-**File > Import…** ([[Ctrl+I]]) accepts PNG, JPEG, WebP, SVG and OpenRaster (ORA). An SVG comes in as editable shapes. Anything that cannot be kept is listed in the import report.
+**File > Import…** ([[Ctrl+I]]) accepts PNG, JPEG, WebP, SVG, OpenRaster (ORA) and PSD. An SVG comes in as editable shapes. A PSD comes in with its layers, groups and masks; its text and effects are no longer editable. Anything that cannot be kept is listed in the import report.
 
 ## Export
 **File > Export…** ([[Ctrl+E]]).

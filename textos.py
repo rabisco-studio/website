@@ -55,7 +55,7 @@ TEXTOS = {
         'et2_h': 'Nuvem', 'et2_s': 'Depois', 'et2_p': 'Conta opcional para guardar documentos e continuar em outro computador.',
         'et3_h': 'Em equipe', 'et3_s': 'Depois', 'et3_p': 'Compartilhar, comentar e desenhar junto no mesmo documento.',
         'et4_h': 'Outras telas', 'et4_s': 'Depois', 'et4_p': 'Tablets, celulares e navegador.',
-        'et5_h': 'Recursos avançados', 'et5_s': 'Depois', 'et5_p': 'Importar PSD, transformar pintura em vetor e ferramentas para impressão.',
+        'et5_h': 'Recursos avançados', 'et5_s': 'Depois', 'et5_p': 'Plugins, editor de pincéis e ferramentas para impressão.',
         'rodape': 'Este site não usa cookies nem rastreadores.', 'topo': 'Voltar ao início',
         'e404_t': 'Página não encontrada', 'e404_p': 'O endereço mudou ou foi digitado errado.', 'e404_a': 'Ir para o início',
     },
@@ -113,14 +113,14 @@ TEXTOS = {
         'et2_h': 'Cloud', 'et2_s': 'Later', 'et2_p': 'An optional account to keep documents and continue on another computer.',
         'et3_h': 'As a team', 'et3_s': 'Later', 'et3_p': 'Share, comment and draw together in the same document.',
         'et4_h': 'Other screens', 'et4_s': 'Later', 'et4_p': 'Tablets, phones and the browser.',
-        'et5_h': 'Advanced features', 'et5_s': 'Later', 'et5_p': 'Import PSD, turn paint into vector, and tools for print.',
+        'et5_h': 'Advanced features', 'et5_s': 'Later', 'et5_p': 'Plugins, a brush editor, and tools for print.',
         'rodape': 'This site uses no cookies or trackers.', 'topo': 'Back to top',
         'e404_t': 'Page not found', 'e404_p': 'The address changed or was mistyped.', 'e404_a': 'Go to the home page',
     },
 }
 
-# Formato, importa, exporta (SPEC-013). PSD fica de fora: é de uma versão posterior.
-FORMATOS = [('PNG', True, True), ('JPEG', True, True), ('WebP', True, True), ('SVG', True, True), ('OpenRaster (ORA)', True, True), ('PDF', False, True)]
+# Formato, importa, exporta (SPEC-013 e SPEC-030).
+FORMATOS = [('PNG', True, True), ('JPEG', True, True), ('WebP', True, True), ('SVG', True, True), ('OpenRaster (ORA)', True, True), ('PSD', True, False), ('PDF', False, True)]
 
 # Endereço de cada página: o nome do arquivo em conteudo/<língua>/ e o caminho em cada língua.
 CAMINHOS = {

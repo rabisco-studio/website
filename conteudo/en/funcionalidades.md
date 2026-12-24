@@ -16,12 +16,14 @@ What the first version of Rabisco does, by subject. Each part has a guide in the
 - Solid fill, linear or radial gradient, and image pattern.
 - Stroke with width, caps, joins and dashes.
 - Union, subtract, intersect and exclude between shapes.
+- Paint traced into vector, in black and white, gray or color.
 - Point or box text, with the fonts on your computer.
 
 [Vector and text guide](/ajuda/vetor/)
 
 ## Organize
 - Paint and vector layers, in any order, and groups.
+- A thumbnail of each layer in the panel.
 - 16 blend modes and opacity per layer.
 - Masks, to hide without erasing.
 - Several artboards in the same document.
@@ -32,7 +34,8 @@ What the first version of Rabisco does, by subject. Each part has a guide in the
 - Rectangle, ellipse, lasso and color selection.
 - Expand, contract, feather and invert.
 - Free transform: move, rotate, skew and resize.
-- Brightness and contrast, hue and saturation, levels and Gaussian blur, with a preview.
+- 13 filters with a preview, from brightness and curves to blurs, sharpening and distortion.
+- Smart filters and adjustment layers, which you can change later without losing the original.
 
 [Selection and filters guide](/ajuda/selecao/)
 
@@ -51,4 +54,4 @@ What the first version of Rabisco does, by subject. Each part has a guide in the
 - Menus and panels that work entirely from the keyboard, with [shortcuts](/ajuda/atalhos/) for the tools.
 
 ## What comes later
-Account and cloud, teamwork, tablets, phones and the browser, PSD and CMYK are not part of the first version. The order is in the [project status](/#situacao).
+Account and cloud, teamwork, tablets, phones, the browser and CMYK are not part of the first version. The order is in the [project status](/#situacao).

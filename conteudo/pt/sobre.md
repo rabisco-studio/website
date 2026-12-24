@@ -38,4 +38,4 @@ Estes princípios foram escritos antes do código e valem para tudo o que entra 
 - **O que você não pediu não acontece.** Se uma ação perde alguma coisa, como transformar vetor em pixel, o programa avisa antes.
 
 ## O que ele não é
-O Rabisco não tenta ser uma cópia do Photoshop, do Illustrator ou do Procreate. A primeira versão não trabalha com CMYK, não abre PSD e não roda em tablet, celular ou navegador.
+O Rabisco não tenta ser uma cópia do Photoshop, do Illustrator ou do Procreate. A primeira versão não trabalha com CMYK, não salva em PSD e não roda em tablet, celular ou navegador.

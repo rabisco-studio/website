@@ -37,4 +37,4 @@ With a graphics tablet, pen pressure controls the stroke. With a mouse, the stro
 - **Save current color** adds the color to your palette.
 
 ## Paint only where there is paint
-In the layer properties, tick **Lock transparency**. The brush then only affects what is already painted, which helps you shade without going over the edges.
+In the **Layers** panel, under **More options**, tick **Lock transparency**. The brush then only affects what is already painted, which helps you shade without going over the edges.

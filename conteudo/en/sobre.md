@@ -38,4 +38,4 @@ These principles were written before the code, and everything that goes into Rab
 - **What you did not ask for does not happen.** If an action loses something, such as turning vector into pixels, the program tells you first.
 
 ## What it is not
-Rabisco is not trying to be a copy of Photoshop, Illustrator or Procreate. The first version does not handle CMYK, does not open PSD, and does not run on tablets, phones or in the browser.
+Rabisco is not trying to be a copy of Photoshop, Illustrator or Procreate. The first version does not handle CMYK, does not save PSD, and does not run on tablets, phones or in the browser.

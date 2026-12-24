@@ -35,6 +35,9 @@ Choose two or more shapes with [[Shift]] and click. The operations are in the **
 
 In the panel, tick **Keep the original shapes** if you want to keep the ones the result came from.
 
+## Turn paint into vector
+Choose a paint layer and **Layer > Trace to vector…**. In black and white, shades of gray or color, the preview shows the outline before you create it. The result is a new vector layer above the original, which does not change.
+
 ## Text
 Press [[T]]. Click to write from a point, or drag to create a box, which wraps lines by itself. [[Esc]] finishes, and a click on the text edits it again.
 

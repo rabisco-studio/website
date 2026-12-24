@@ -37,4 +37,4 @@ Com uma mesa digitalizadora, a pressão da caneta controla o traço. Com o mouse
 - **Guardar cor atual** põe a cor na sua paleta.
 
 ## Pintar só onde já há tinta
-Nas propriedades da camada, marque **Travar transparência**. O pincel passa a agir apenas sobre o que já está pintado, o que ajuda a sombrear sem vazar.
+No painel **Camadas**, em **Mais opções**, marque **Travar transparência**. O pincel passa a agir apenas sobre o que já está pintado, o que ajuda a sombrear sem vazar.

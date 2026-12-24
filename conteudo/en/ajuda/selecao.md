@@ -20,11 +20,22 @@ The **Select** menu has expand, contract, feather and invert. [[Ctrl+A]] selects
 **Select > Selection to mask** hides everything outside the selection without erasing anything.
 
 ## Filters
-In the **Filter** menu, with a paint layer chosen:
+They are in the **Filter** menu, and a preview appears before you apply:
 
-- **Brightness and contrast**
-- **Hue and saturation**
-- **Levels**, with a histogram, to set lights and darks
-- **Gaussian blur**, up to 250 pixels
+- **Color and light**: brightness and contrast, hue and saturation, levels and curves.
+- **Blur**: Gaussian, motion, spin and zoom.
+- **Detail**: sharpen, noise and grain.
+- **Distortion**: ripple, twirl and sphere.
 
-A preview appears before you apply. If there is a selection, the filter only works inside it. In this version, filters change the pixels of the layer: to keep the original, duplicate the layer first with [[Ctrl+J]].
+If there is a selection, a filter that changes the layer only works inside it.
+
+## Choose how the filter works
+In the filter window, **How to apply** has three options:
+
+| Option | What happens |
+|---|---|
+| **Change the layer** | The pixels change. To go back, use [[Ctrl+Z]] |
+| **Smart filter** | Affects only that layer, and you can change the values at any time |
+| **Adjustment layer** | Affects everything below it in the same group, and you can change the values at any time |
+
+The smart filters of a layer are in the **Layers** panel: edit, reorder or remove them there. A vector layer has no smart filters: group it, or use an adjustment layer.

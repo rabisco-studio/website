@@ -20,11 +20,22 @@ No menu **Seleção** estão expandir, contrair, suavizar a borda e inverter. [[
 **Seleção > Seleção para máscara** esconde tudo o que está fora da seleção, sem apagar nada.
 
 ## Filtros
-No menu **Filtro**, com uma camada de pintura escolhida:
+Estão no menu **Filtro**, e a prévia aparece antes de aplicar:
 
-- **Brilho e contraste**
-- **Matiz e saturação**
-- **Níveis**, com histograma, para acertar claros e escuros
-- **Desfoque gaussiano**, até 250 pixels
+- **Cor e luz**: brilho e contraste, matiz e saturação, níveis e curvas.
+- **Desfoque**: gaussiano, de movimento, giratório e de zoom.
+- **Detalhe**: nitidez, ruído e granulação.
+- **Distorção**: ondulação, redemoinho e esfera.
 
-A prévia aparece antes de aplicar. Se houver uma seleção, o filtro age só dentro dela. Nesta versão, o filtro muda os pixels da camada: para manter o original, duplique a camada antes, com [[Ctrl+J]].
+Se houver uma seleção, o filtro que muda a camada age só dentro dela.
+
+## Escolher como o filtro age
+Na janela do filtro, **Como aplicar** tem três opções:
+
+| Opção | O que acontece |
+|---|---|
+| **Mudar a camada** | Os pixels mudam. Para voltar atrás, use [[Ctrl+Z]] |
+| **Filtro inteligente** | Vale só para aquela camada, e você muda os valores quando quiser |
+| **Camada de ajuste** | Vale para tudo o que está abaixo dela no mesmo grupo, e você muda os valores quando quiser |
+
+Os filtros inteligentes de uma camada ficam no painel **Camadas**: ali você edita, muda a ordem ou remove. Uma camada vetorial não tem filtro inteligente: agrupe-a, ou use uma camada de ajuste.

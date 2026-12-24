@@ -35,6 +35,9 @@ Escolha duas ou mais formas, com [[Shift]] e clique. As operações estão no me
 
 No painel, marque **Manter as formas originais** se quiser guardar as que deram origem ao resultado.
 
+## Transformar pintura em vetor
+Escolha uma camada de pintura e **Camada > Vetorizar…**. Em preto e branco, tons de cinza ou cor, a prévia mostra o contorno antes de criar. O resultado é uma camada vetorial nova, acima da original, que não muda.
+
 ## Texto
 Pressione [[T]]. Clique para escrever a partir de um ponto, ou arraste para criar uma caixa, que quebra as linhas sozinha. [[Esc]] encerra, e um clique no texto volta a editar.
 
