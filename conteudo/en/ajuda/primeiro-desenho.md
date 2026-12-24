@@ -21,9 +21,9 @@ Shapes live on a vector layer. Choose **Layer > New vector layer**.
 Made a mistake? [[Ctrl+Z]] undoes as many times as you need.
 
 ## 3. Paint on top
-A new document already has a paint layer, **Camada 1** (Portuguese for "Layer 1"). It sits below the shapes, so your strokes would be hidden.
+A new document already has a paint layer, **Layer 1**. It sits below the shapes, so your strokes would be hidden.
 
-1. In the **Layers** panel, click **Camada 1**.
+1. In the **Layers** panel, click **Layer 1**.
 2. Choose **Layer > Bring to front**.
 3. Press [[N]] for the pencil and make it larger with [[ ] ]].
 4. Scribble rays around the sun and grass on the hill.
