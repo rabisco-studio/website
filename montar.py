@@ -105,7 +105,7 @@ def na_linha(texto, de, lingua):
     teclas = []
 
     def tecla(m):
-        teclas.append('+'.join(f'<kbd>{esc(k)}</kbd>' for k in re.split(r'(?<=.)\+(?=.)', m[1].strip())))
+        teclas.append('<span class="teclas">' + '+'.join(f'<kbd>{esc(k)}</kbd>' for k in re.split(r'(?<=.)\+(?=.)', m[1].strip())) + '</span>')
         return f'\0{len(teclas) - 1}\0'
     t = esc(re.sub(r'\[\[(.+?)\]\](?!\])', tecla, texto), quote=False)
     t = re.sub(r'`(.+?)`', r'<code>\1</code>', t)
