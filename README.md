@@ -1,0 +1,54 @@
+# Site do Rabisco
+
+O site do produto, em português (`/`) e inglês (`/en/`): apresentação, o que é e a história, funcionalidades, ajuda com tutorial, versões para baixar e feedback. HTML e CSS prontos; só o formulário de feedback usa JavaScript. Precisa apenas do Python 3.
+
+```bash
+python3 montar.py --abrir               # monta e mostra em http://127.0.0.1:4210
+python3 -m unittest discover -s tests   # confere links, línguas, versões e formulário
+```
+
+| Para mudar | Edite |
+|---|---|
+| Uma página ou guia da ajuda | `conteudo/pt/` e `conteudo/en/` (texto simples; os mesmos blocos nas duas línguas) |
+| A página inicial, menus e formulário | `textos.py`; a estrutura está em `inicio.html` |
+| As versões para baixar | `versoes.json` |
+| Endereço do site, envio do feedback e contato | `site.json` |
+| O visual | `estilo.css` |
+
+`montar.py` junta tudo em `dist/`, que é a pasta a publicar. Ela não vai para o histórico.
+
+## Publicar uma versão do Rabisco
+
+Acrescente a versão no começo de `versoes.json`. A mais nova ganha os botões; as outras vão para "Versões anteriores".
+
+```json
+[{
+  "versao": "1.0.0",
+  "data": "2027-01-15",
+  "notas": { "pt": ["Primeira versão."], "en": ["First version."] },
+  "arquivos": [{ "sistema": "linux", "nome": "rabisco-1.0.0-linux-x86_64.tar.gz", "url": "https://…", "bytes": 52300000, "sha256": "…" }]
+}]
+```
+
+`sistema` é `windows`, `macos` ou `linux`. O montador recusa endereço sem `https`, SHA-256 incompleto e versões fora de ordem.
+
+## Feedback
+
+O aplicativo abre `/feedback/#v=1.0.0&os=Windows%2011&lang=pt` (ou `/en/feedback/…`). O que vem depois do `#` não chega ao site antes de a pessoa enviar (SPEC-041, no repositório `platform`).
+
+Com `"envio": ""` em `site.json`, o formulário aparece com o aviso de que ainda não está aberto, e o botão fica desligado. Para abrir, faltam duas coisas:
+
+1. um programa no mesmo domínio que receba as mensagens e as entregue na caixa de e-mail, com limite de envios e exclusão em até 12 meses;
+2. preencher `"envio"` (por exemplo, `/api/feedback`) e `"contato"`, o e-mail para pedidos de exclusão.
+
+O pedido é um `POST` em JSON com `kind` (`problem`, `idea` ou `other`), `message`, `version`, `system`, `email`, `lang` e `website`. Este último é a armadilha para robôs: se vier preenchido, descarte. Quem recebe precisa conferir tudo de novo e tratar a mensagem como texto, nunca como HTML. Resposta 2xx confirma; qualquer outra mostra "Não foi enviado" e mantém o texto.
+
+## Regras
+
+- Só descreve o que o produto faz ou o que está no plano, sem datas prometidas.
+- As imagens `img/editor-*` e `img/passo-*` são capturas do aplicativo de verdade. Quando uma tela ou um atalho mudar, atualize a captura e o guia.
+- Nada de terceiros: sem rastreadores, fontes ou scripts de fora. A fonte é a Noto Sans, reduzida ao latim (SIL OFL 1.1, em `fonte/OFL.txt`).
+
+## Para publicar, falta
+
+Domínio (preencher `"endereco"` em `site.json`), hospedagem na raiz dele, ícone definitivo e revisão do texto de privacidade antes de abrir o feedback.
