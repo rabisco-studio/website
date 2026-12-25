@@ -17,6 +17,15 @@ python3 -m unittest discover -s tests   # confere links, línguas, versões e fo
 
 `montar.py` junta tudo em `dist/`, que é a pasta a publicar. Ela não vai para o histórico.
 
+## Branches e publicação
+
+| Branch | Para quê |
+|---|---|
+| `develop` | O trabalho do dia a dia: textos, visual, testes. Não vai ao ar |
+| `main` | O que está em <https://rabiscostudio.netlify.app>. O Netlify publica a cada mudança nela |
+
+Para publicar, leve a `develop` à `main` por um pull request. O Netlify roda os testes antes de montar; se um falhar, o site no ar continua como estava. A configuração, com os cabeçalhos de segurança, está em `netlify.toml`.
+
 ## Publicar uma versão do Rabisco
 
 Acrescente a versão no começo de `versoes.json`. A mais nova ganha os botões; as outras vão para "Versões anteriores".
@@ -49,6 +58,6 @@ O pedido é um `POST` em JSON com `kind` (`problem`, `idea` ou `other`), `messag
 - As imagens `img/editor-*` e `img/passo-*` são capturas do aplicativo de verdade. Quando uma tela ou um atalho mudar, atualize a captura e o guia.
 - Nada de terceiros: sem rastreadores, fontes ou scripts de fora. A fonte é a Noto Sans, reduzida ao latim (SIL OFL 1.1, em `fonte/OFL.txt`).
 
-## Para publicar, falta
+## Falta
 
-Domínio (preencher `"endereco"` em `site.json`), hospedagem na raiz dele, ícone definitivo e revisão do texto de privacidade antes de abrir o feedback.
+Ícone definitivo e, antes de abrir o feedback, a caixa de e-mail, o programa que recebe as mensagens e a revisão do texto de privacidade.
