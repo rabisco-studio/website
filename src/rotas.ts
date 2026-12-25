@@ -5,6 +5,7 @@ export const CAMINHOS = {
   inicio: ["/", "/en/"],
   funcionalidades: ["/funcionalidades/", "/en/features/"],
   sobre: ["/sobre/", "/en/about/"],
+  andamento: ["/andamento/", "/en/progress/"],
   baixar: ["/baixar/", "/en/download/"],
   feedback: ["/feedback/", "/en/feedback/"],
   ajuda: ["/ajuda/", "/en/help/"],
@@ -21,7 +22,7 @@ export const CAMINHOS = {
 export type Pagina = keyof typeof CAMINHOS;
 export const PAGINAS = Object.keys(CAMINHOS) as Pagina[];
 export const GUIAS = PAGINAS.filter((p) => p.startsWith('ajuda/'));
-export const MENU: Pagina[] = ['sobre', 'funcionalidades', 'ajuda', 'baixar', 'feedback'];
+export const MENU: Pagina[] = ['sobre', 'funcionalidades', 'andamento', 'ajuda', 'baixar', 'feedback'];
 
 export const caminho = (pagina: Pagina, lingua: Lingua): string => CAMINHOS[pagina][lingua === 'pt' ? 0 : 1];
 

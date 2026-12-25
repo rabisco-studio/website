@@ -59,11 +59,11 @@ main:focus { outline: none; }
 .abre-menu path { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; }
 
 .rodape { background: var(--tinta); color: #dbe2ea; }
-.rodape .faixa { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; padding-block: 48px; }
+.rodape .faixa { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; padding-block: 48px; }
 .rodape a { color: #fff; }
-.rodape nav { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.rodape nav { display: flex; flex-wrap: wrap; gap: 4px 20px; }
 .rodape nav a, .rodape .faixa > a:last-child { display: inline-flex; align-items: center; min-height: 44px; }
-.rodape p { margin-left: auto; font-size: 0.95rem; }
+.rodape p { margin-left: auto; font-size: 0.9rem; }
 
 /* Páginas de texto */
 .titulo { background: var(--amarelo); }
@@ -125,7 +125,29 @@ textarea { resize: vertical; }
 .erro { color: var(--vermelho); font-weight: 700; }
 .armadilha { position: absolute; left: -9999px; }
 
-@media (max-width: 900px) {
+/* Andamento */
+.conta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-weight: 700; }
+.medida { overflow: visible; max-width: 100%; }
+.medida path { fill: none; stroke-width: 5; stroke-linecap: round; stroke: #c3cbd3; }
+.medida .pronto { stroke: var(--verde); }
+.medida .fazendo { stroke: var(--amarelo); }
+.release { display: grid; grid-template-columns: 1fr 1.1fr; gap: 24px clamp(32px, 5vw, 80px); padding: 56px 0; border-bottom: 1px solid var(--linha); scroll-margin-top: 72px; }
+.texto .release { margin: 0; }
+.texto:has(.release) { max-width: none; }
+.release-topo > * + * { margin-top: 12px; }
+.estado { font: 700 1.1rem/1.4 var(--titulo); color: var(--vermelho); }
+.partes { list-style: none; padding: 0; }
+.partes li { display: grid; grid-template-columns: 24px 1fr auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--linha); margin: 0 !important; }
+.partes li:last-child { border: 0; }
+.partes path { fill: none; stroke: #6d7884; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.partes .pronto path { stroke: var(--verde); }
+.partes .fazendo path { stroke: #a86a00; }
+.nome-estado { font-size: 0.95rem; color: var(--cinza); }
+.pronto .nome-estado { color: var(--verde); font-weight: 600; }
+.fazendo .nome-estado { color: #8a5600; font-weight: 600; }
+
+@media (max-width: 1020px) {
+  .release { grid-template-columns: minmax(0, 1fr); padding: 40px 0; }
   .guia, .sistemas { grid-template-columns: minmax(0, 1fr); }
   .indice ul { position: static; display: flex; flex-wrap: wrap; gap: 4px; }
   .abre-menu { display: grid; }

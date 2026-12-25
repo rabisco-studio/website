@@ -13,8 +13,9 @@ npm run build    # confere os tipos e monta em dist/
 |---|---|
 | Uma página ou guia da ajuda | `src/content/paginas/pt/` e `en/` (texto simples; os mesmos blocos nas duas línguas) |
 | Textos da página inicial, dos menus e do formulário | `src/textos.ts` |
-| A página inicial | `src/components/Inicio.astro` e o tucano em `Tucano.astro` |
+| A página inicial | `src/components/Inicio.astro`, a história em `Historia.astro` e o tucano em `src/tucano.ts` |
 | As amostras de pincel, vetor e camadas | `src/components/Oficina.tsx` |
+| As releases e o andamento | `src/andamento.ts` (e a data `ATUALIZADO`) |
 | As versões para baixar | `versoes.json` |
 | Endereço do site, envio do feedback e contato | `site.json` |
 | O visual e o movimento | `src/estilos/` |

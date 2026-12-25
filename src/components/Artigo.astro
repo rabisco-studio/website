@@ -7,6 +7,7 @@ import Formatos from './Formatos.astro';
 import Guias from './Guias.astro';
 import Teclas from './Teclas.astro';
 import Versoes from './Versoes.astro';
+import Andamento from './Andamento.astro';
 import Captura from './Captura.astro';
 import Elo from './Elo.astro';
 
@@ -21,7 +22,7 @@ if (!pagina_md) throw new Error(`falta o texto de ${lingua}/${pagina}`);
 const { Content } = await render(pagina_md);
 const i = GUIAS.indexOf(pagina);
 const nome = (g: Pagina) => t[`g_${g.slice(6)}` as keyof typeof t];
-const partes = { a: Elo, Captura, Teclas, Formatos, Guias, Versoes, Feedback };
+const partes = { a: Elo, Captura, Teclas, Formatos, Guias, Versoes, Feedback, Andamento };
 // Os componentes do texto recebem a língua por aqui.
 Astro.locals.lingua = lingua;
 ---

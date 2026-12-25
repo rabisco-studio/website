@@ -54,8 +54,8 @@ test('as duas línguas têm as mesmas páginas, na mesma estrutura', () => {
     for (const forma of [/^## /gm, /^\|/gm, /^- /gm, /^\d+\. /gm, /<[A-Z]\w*/g, /\]\(\/[^)]*\)/g])
       assert.deepEqual(texto.match(forma), en.get(f).match(forma), `${f} ${forma}`);
   const html = arquivos(final.dir, '.html').filter((f) => !f.endsWith('404.html'));
-  assert.equal(html.length, 28);
-  assert.equal(html.filter((f) => ler(f).querySelector('html').getAttribute('lang') === 'en').length, 14);
+  assert.equal(html.length, 30);
+  assert.equal(html.filter((f) => ler(f).querySelector('html').getAttribute('lang') === 'en').length, 15);
 });
 
 test('nenhuma marca de texto ficou crua', () => {
@@ -142,7 +142,7 @@ test('a prévia fica fora dos buscadores e a final entra', () => {
   assert.equal(doc.querySelector('meta[name=robots]'), null);
   assert.equal(doc.querySelector('link[rel=canonical]').getAttribute('href'), `${ENDERECO}/en/help/layers/`);
   assert.equal(doc.querySelector('link[hreflang="pt-BR"]').getAttribute('href'), `${ENDERECO}/ajuda/camadas/`);
-  assert.equal(readFileSync(join(final.dir, 'sitemap.xml'), 'utf8').match(/<loc>/g).length, 28);
+  assert.equal(readFileSync(join(final.dir, 'sitemap.xml'), 'utf8').match(/<loc>/g).length, 30);
 });
 
 test('dados errados não montam', () => {

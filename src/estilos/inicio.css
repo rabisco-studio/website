@@ -118,20 +118,30 @@
 .luminosity { mix-blend-mode: luminosity; }
 .isolado { isolation: isolate; }
 
-.passos { background: var(--papel); }
-.passos ol { list-style: none; padding: 0; margin-top: 40px; display: grid; gap: 48px; }
-.passos li > * + * { margin-top: 20px; }
-.passos img { border-radius: 14px; border: 1px solid var(--linha); }
-.passo-texto h3 { font-size: clamp(1.6rem, 2.6vw, 2.3rem); }
-.passo-texto p { margin-top: 12px; font-size: 1.1rem; }
-@media (min-width: 901px) {
-  .passos ol.anda { grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 0 clamp(32px, 6vw, 96px); }
-  .anda li { display: contents; }
-  .anda .passo-texto { grid-column: 1; min-height: 62vh; display: flex; flex-direction: column; justify-content: center; opacity: 0.38; transition: opacity 0.4s; }
-  .anda li[data-ativo] .passo-texto { opacity: 1; }
-  .anda img { grid-column: 2; grid-row: 1 / span 4; position: sticky; top: 18vh; align-self: start; margin: 8vh 0 !important; opacity: 0; transform: scale(0.97); transition: opacity 0.5s, transform 0.6s var(--sai); }
-  .anda li[data-ativo] img { opacity: 1; transform: none; }
-}
+/* A história: a figura fica parada e muda de cena; o texto passa. */
+.historia { background: var(--papel); }
+.historia .faixa { padding-bottom: 40px; }
+.conto { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 0 clamp(32px, 6vw, 96px); align-items: start; margin-top: 24px; }
+.conto ol { list-style: none; padding: 0; grid-column: 1; grid-row: 1; }
+.conto li { min-height: 78vh; display: flex; flex-direction: column; justify-content: center; }
+.conto h3 { font-size: clamp(1.7rem, 3vw, 2.7rem); }
+.conto li p { margin-top: 16px; font-size: clamp(1.1rem, 1.4vw, 1.25rem); max-width: 40ch; }
+.conto.anda li { transition: opacity 0.4s; opacity: 0.3; }
+.conto.anda li[data-ativo] { opacity: 1; }
+.figura { grid-column: 2; grid-row: 1; position: sticky; top: calc(50vh - min(36vh, 22vw) + 36px); display: grid; aspect-ratio: 900 / 860; max-height: 72vh; justify-self: center; width: min(100%, 75vh); }
+.figura > * { grid-area: 1 / 1; width: 100%; height: 100%; transition: opacity 0.5s, clip-path 0.6s var(--sai), transform 0.8s var(--sai); }
+.pixels { image-rendering: pixelated; }
+.esboco { fill: none; stroke: #59636e; stroke-width: 5; stroke-linecap: round; opacity: 0.9; }
+.esboco path { stroke-dasharray: 1; transition: stroke-dashoffset 1.1s cubic-bezier(0.6, 0, 0.3, 1); }
+.penas, .pontos { transition: opacity 0.5s; }
+.figura:not([data-cena='1']) .esboco, .figura:is([data-cena='1'], [data-cena='3'], [data-cena='5']) .pixels, .figura:is([data-cena='1'], [data-cena='2']) .vetor { opacity: 0; }
+.figura:not([data-cena='1']) .esboco path { stroke-dashoffset: 1; }
+.figura:not([data-cena='5']) .penas, .figura:not([data-cena='3'], [data-cena='5']) .pontos { opacity: 0; }
+.pixels { clip-path: inset(0 0 0 0); }
+.vetor { clip-path: inset(0 0 0 0); overflow: visible; }
+.figura[data-cena='2'] .pixels { transform: scale(1.06); }
+.figura[data-cena='4'] .pixels { clip-path: inset(0 50% 0 0); transform: translate(-3%, 3%) rotate(-5deg); }
+.figura[data-cena='4'] .vetor { clip-path: inset(0 0 0 50%); transform: translate(5%, -3%) rotate(5deg); }
 
 .arquivo { background: var(--creme); }
 .arquivo .faixa { display: grid; grid-template-columns: 1fr 1fr; gap: 56px clamp(32px, 6vw, 96px); }
@@ -150,6 +160,7 @@
 .etapas span { display: inline-block; margin: 8px 0; font-weight: 700; color: var(--cinza); }
 .etapas li:first-child span { color: var(--vermelho); }
 .etapas p { font-size: 1rem; }
+.etapas .conta { margin-top: 14px; flex-direction: column; align-items: flex-start; gap: 4px; }
 
 .fim { background: var(--amarelo); }
 .fim h2 { display: inline-block; font-size: clamp(2.4rem, 6.4vw, 5.6rem); max-width: 14ch; }
@@ -177,6 +188,12 @@
   .abas { flex-wrap: nowrap; }
   .abas button { flex: 1; padding-inline: 10px; font-size: 1.05rem; }
   .trilha { display: none; }
-  .etapas { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .etapas { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .conto { grid-template-columns: minmax(0, 1fr); }
+  .conto ol { grid-row: 2; }
+  .conto li { min-height: 62svh; justify-content: flex-start; padding-top: 20px; }
+  .figura { grid-column: 1; grid-row: 1 / span 2; top: 84px; z-index: 1; width: 100%; max-height: none; height: 40svh; aspect-ratio: auto; background: var(--papel); box-shadow: 0 0 0 12px var(--papel); }
+  .figura img { object-fit: contain; }
+  .conto ol { grid-row: 1; padding-top: calc(40svh + 24px); }
   .palco { padding-inline: 20px; }
 }

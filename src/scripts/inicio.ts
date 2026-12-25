@@ -1,4 +1,4 @@
-// A folha da abertura: riscar em qualquer lugar, o olho que acompanha o ponteiro e os passos do tutorial.
+// A folha da abertura: riscar em qualquer lugar, o olho que acompanha o ponteiro e as cenas da história.
 import { riscar, prepara } from './tinta';
 
 const heroi = document.querySelector<HTMLElement>('[data-folha]')!;
@@ -38,15 +38,16 @@ heroi.addEventListener('pointermove', (e) => {
   pupila.style.transform = `translate(${(x / d) * passo}px, ${(y / d) * passo}px)`;
 });
 
-const passos = document.querySelector<HTMLOListElement>('[data-passos]')!;
-passos.classList.add('anda');
-const vigia = new IntersectionObserver(
-  (vistos) => {
-    for (const v of vistos) {
-      if (!v.isIntersecting) continue;
-      for (const li of passos.children) li.toggleAttribute('data-ativo', li.contains(v.target));
-    }
-  },
-  { rootMargin: '-49% 0px -49% 0px' },
-);
-for (const texto of passos.querySelectorAll('.passo-texto')) vigia.observe(texto);
+const conto = document.querySelector<HTMLElement>('[data-conto]')!;
+const figura = conto.querySelector<HTMLElement>('[data-cena]')!;
+const trechos = conto.querySelectorAll<HTMLElement>('[data-trecho]');
+const mostra = (trecho: HTMLElement) => {
+  figura.dataset.cena = trecho.dataset.trecho;
+  for (const li of trechos) li.toggleAttribute('data-ativo', li === trecho);
+};
+conto.classList.add('anda');
+mostra(trechos[0]);
+const vigia = new IntersectionObserver((vistos) => vistos.forEach((v) => v.isIntersecting && mostra(v.target as HTMLElement)), {
+  rootMargin: '-54% 0px -44% 0px',
+});
+for (const li of trechos) vigia.observe(li);

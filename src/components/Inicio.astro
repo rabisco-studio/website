@@ -1,8 +1,11 @@
 ---
 import '../estilos/inicio.css';
+import { conta, RELEASES } from '../andamento';
 import { caminho } from '../rotas';
 import { TEXTOS, type Lingua } from '../textos';
 import Formatos from './Formatos.astro';
+import Historia from './Historia.astro';
+import Medida from './Medida.astro';
 import Oficina from './Oficina';
 import Tucano from './Tucano.astro';
 
@@ -12,9 +15,6 @@ interface Props {
 const { lingua } = Astro.props;
 const t = TEXTOS[lingua];
 const cores = [['#1b2430', t.cor_tinta], ['#d1495b', t.cor_vermelho], ['#30638e', t.cor_azul], ['#2f6f4f', t.cor_verde], ['#ffffff', t.cor_branco]];
-const passos = [1, 2, 3, 4] as const;
-const imagem = { 1: 1, 2: 2, 3: 3, 4: 5 } as const;
-const etapas = [1, 2, 3, 4, 5] as const;
 const textosOficina = Object.fromEntries(
   Object.entries(t).filter(([k]) => /^(of|cor|pintar|vetor|juntar)_/.test(k)),
 ) as Record<string, string>;
@@ -25,7 +25,7 @@ const textosOficina = Object.fromEntries(
   <div class="heroi-texto">
     <h1>{t.h1}</h1>
     <p class="intro">{t.intro}</p>
-    <p class="acoes"><a class="botao" href="#experimente">{t.hr_a}</a><a class="botao vazado" href="#editor">{t.hr_b}</a></p>
+    <p class="acoes"><a class="botao" href="#historia">{t.hr_a}</a><a class="botao vazado" href="#experimente">{t.hr_b}</a></p>
     <p class="aviso">{t.aviso}</p>
   </div>
   <Tucano alt={t.alt_heroi} />
@@ -48,6 +48,8 @@ const textosOficina = Object.fromEntries(
   </div>
 </section>
 
+<Historia lingua={lingua} />
+
 <section class="editor" id="editor" aria-labelledby="ed-h">
   <div class="faixa duas"><h2 id="ed-h">{t.tela_h}</h2><p>{t.tela_p}</p></div>
   <div class="palco">
@@ -68,28 +70,6 @@ const textosOficina = Object.fromEntries(
     <div class="duas"><h2 id="of-h">{t.of_h}</h2><p>{t.of_p}</p></div>
     <Oficina client:visible t={textosOficina} />
     <p class="depois"><a class="seta" href={caminho('funcionalidades', lingua)}>{t.mais_rec}</a></p>
-  </div>
-</section>
-
-<section class="passos" aria-labelledby="ps-h">
-  <div class="faixa">
-    <h2 id="ps-h">{t.ps_h}</h2>
-    <ol data-passos>
-      {
-        passos.map((n) => (
-          <li data-ativo={n === 1 ? '' : undefined}>
-            <div class="passo-texto">
-              <h3>{t[`ps${n}_h`]}</h3>
-              <p>{t[`ps${n}_p`]}</p>
-            </div>
-            <img src={`/img/passo-${imagem[n]}-${lingua}.webp`} width="1600" height="1000" alt={t[`ps${n}_alt`]} loading="lazy" />
-          </li>
-        ))
-      }
-    </ol>
-    <p class="depois">
-      <a class="botao" href={caminho('ajuda/primeiro-desenho', lingua)}>{t.apr_a}</a><a class="seta" href={caminho('ajuda', lingua)}>{t.apr_b}</a>
-    </p>
   </div>
 </section>
 
@@ -116,16 +96,17 @@ const textosOficina = Object.fromEntries(
     </svg>
     <ol class="etapas">
       {
-        etapas.map((n) => (
+        RELEASES.map((r) => (
           <li>
-            <h3>{t[`et${n}_h`]}</h3>
-            <span>{t[`et${n}_s`]}</span>
-            <p>{t[`et${n}_p`]}</p>
+            <h3>{r[lingua].nome}</h3>
+            <span>{r[lingua].estado}</span>
+            <p>{r[lingua].resumo}</p>
+            <p class="conta"><Medida partes={r.partes} />{conta(r, t.an_conta)}</p>
           </li>
         ))
       }
     </ol>
-    <p class="depois"><a class="seta" href={caminho('sobre', lingua)}>{t.mais_sobre}</a></p>
+    <p class="depois"><a class="seta" href={caminho('andamento', lingua)}>{t.mais_sobre}</a></p>
   </div>
 </section>
 
@@ -137,7 +118,7 @@ const textosOficina = Object.fromEntries(
     </h2>
     <p>{t.fim_p}</p>
     <p class="acoes">
-      <a class="botao" href={caminho('funcionalidades', lingua)}>{t.mais_rec}</a><a class="botao vazado" href={caminho('baixar', lingua)}>{t.m_baixar}</a>
+      <a class="botao" href={caminho('andamento', lingua)}>{t.mais_sobre}</a><a class="botao vazado" href={caminho('ajuda/primeiro-desenho', lingua)}>{t.apr_a}</a>
     </p>
   </div>
 </section>
