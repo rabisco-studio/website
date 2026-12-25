@@ -1,0 +1,128 @@
+---
+import '../estilos/inicio.css';
+import { conta, RELEASES } from '../andamento';
+import { caminho } from '../rotas';
+import { TEXTOS, type Lingua } from '../textos';
+import Formatos from './Formatos.astro';
+import Historia from './Historia.astro';
+import Medida from './Medida.astro';
+import Oficina from './Oficina';
+import Tucano from './Tucano.astro';
+
+interface Props {
+  lingua: Lingua;
+}
+const { lingua } = Astro.props;
+const t = TEXTOS[lingua];
+const cores = [['#1b2430', t.cor_tinta], ['#d1495b', t.cor_vermelho], ['#30638e', t.cor_azul], ['#2f6f4f', t.cor_verde], ['#ffffff', t.cor_branco]];
+const textosOficina = Object.fromEntries(
+  Object.entries(t).filter(([k]) => /^(of|cor|pintar|vetor|juntar)_/.test(k)),
+) as Record<string, string>;
+---
+
+<section class="heroi" data-folha>
+  <canvas data-riscos aria-hidden="true"></canvas>
+  <div class="heroi-texto">
+    <h1>{t.h1}</h1>
+    <p class="intro">{t.intro}</p>
+    <p class="acoes"><a class="botao" href="#historia">{t.hr_a}</a><a class="botao vazado" href="#experimente">{t.hr_b}</a></p>
+    <p class="aviso">{t.aviso}</p>
+  </div>
+  <Tucano alt={t.alt_heroi} />
+  <div class="estojo" data-estojo hidden>
+    <p>{t.hr_dica}</p>
+    <button class="toque" type="button" data-toque aria-pressed="false" data-parar={t.hr_parar}>{t.hr_tocar}</button>
+    <fieldset>
+      <legend class="so-leitor">{t.hr_cores}</legend>
+      {
+        cores.map(([cor, nome], i) => (
+          <label title={nome}>
+            <input type="radio" name="cor-heroi" value={cor} checked={i === 0} />
+            <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="10" fill={cor} /></svg>
+            <span class="so-leitor">{nome}</span>
+          </label>
+        ))
+      }
+    </fieldset>
+    <button type="button" data-limpar>{t.hr_limpar}</button>
+  </div>
+</section>
+
+<Historia lingua={lingua} />
+
+<section class="editor" id="editor" aria-labelledby="ed-h">
+  <div class="faixa duas"><h2 id="ed-h">{t.tela_h}</h2><p>{t.tela_p}</p></div>
+  <div class="palco">
+    <img
+      src={`/img/editor-${lingua}.webp`}
+      srcset={`/img/editor-${lingua}-1080.webp 1080w, /img/editor-${lingua}.webp 2160w`}
+      sizes="(max-width: 1300px) 92vw, 1240px"
+      width="2160"
+      height="1350"
+      alt={t.tela_alt}
+      loading="lazy"
+    />
+  </div>
+</section>
+
+<section class="oficina-fundo" id="experimente" aria-labelledby="of-h">
+  <div class="faixa">
+    <div class="duas"><h2 id="of-h">{t.of_h}</h2><p>{t.of_p}</p></div>
+    <Oficina client:visible t={textosOficina} />
+    <p class="depois"><a class="seta" href={caminho('funcionalidades', lingua)}>{t.mais_rec}</a></p>
+  </div>
+</section>
+
+<section class="arquivo" id="arquivos" aria-labelledby="arq-h">
+  <div class="faixa">
+    <div>
+      <h2 id="arq-h">{t.arq_h}</h2>
+      <dl>
+        <div class="surge"><dt>{t.arq_1h}</dt><dd>{t.arq_1p}</dd></div>
+        <div class="surge"><dt>{t.arq_2h}</dt><dd>{t.arq_2p}</dd></div>
+        <div class="surge"><dt>{t.arq_3h}</dt><dd>{t.arq_3p}</dd></div>
+      </dl>
+    </div>
+    <div class="surge"><h3>{t.fmt_h}</h3><Formatos lingua={lingua} /></div>
+  </div>
+</section>
+
+<section class="caminho" id="situacao" aria-labelledby="sit-h">
+  <div class="faixa">
+    <div class="duas"><h2 id="sit-h">{t.sit_h}</h2><p>{t.sit_p}</p></div>
+    <svg class="trilha" viewBox="0 0 1200 90" aria-hidden="true">
+      <path class="guia-trilha" d="M0 45C80 0 160 0 240 45S400 90 480 45S640 0 720 45S880 90 960 45S1120 0 1200 45"></path>
+      <path class="lapis-trilha" pathLength="1" d="M0 45C80 0 160 0 240 45S400 90 480 45S640 0 720 45S880 90 960 45S1120 0 1200 45"></path>
+    </svg>
+    <ol class="etapas">
+      {
+        RELEASES.map((r) => (
+          <li>
+            <h3>{r[lingua].nome}</h3>
+            <span>{r[lingua].estado}</span>
+            <p>{r[lingua].resumo}</p>
+            <p class="conta"><Medida partes={r.partes} />{conta(r, t.an_conta)}</p>
+          </li>
+        ))
+      }
+    </ol>
+    <p class="depois"><a class="seta" href={caminho('andamento', lingua)}>{t.mais_sobre}</a></p>
+  </div>
+</section>
+
+<section class="fim" aria-labelledby="fim-h">
+  <div class="faixa">
+    <h2 id="fim-h">
+      {t.fim_h}
+      <svg viewBox="0 0 600 40" aria-hidden="true"><path pathLength="1" d="M4 26C60 6 90 40 150 20S250 34 310 16S420 36 480 18S560 28 596 12"></path></svg>
+    </h2>
+    <p>{t.fim_p}</p>
+    <p class="acoes">
+      <a class="botao" href={caminho('andamento', lingua)}>{t.mais_sobre}</a><a class="botao vazado" href={caminho('ajuda/primeiro-desenho', lingua)}>{t.apr_a}</a>
+    </p>
+  </div>
+</section>
+
+<script>
+  import '../scripts/inicio';
+</script>

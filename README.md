@@ -1,21 +1,24 @@
 # Site do Rabisco
 
-O site do produto, em português (`/`) e inglês (`/en/`): apresentação, o que é e a história, funcionalidades, ajuda com tutorial, versões para baixar e feedback. HTML e CSS prontos; só o formulário de feedback usa JavaScript. Precisa apenas do Python 3.
+O site do produto, em português (`/`) e inglês (`/en/`): apresentação com amostras para experimentar, o que é e a história, funcionalidades, ajuda com tutorial, versões para baixar e feedback. Feito com [Astro](https://astro.build) e React; as páginas saem prontas em HTML. Precisa do Node 24.
 
 ```bash
-python3 montar.py --abrir               # monta e mostra em http://127.0.0.1:4210
-python3 -m unittest discover -s tests   # confere links, línguas, versões e formulário
+npm ci
+npm run dev      # mostra em http://localhost:4210 e atualiza ao salvar
+npm test         # confere links, línguas, versões, formulário e segurança
+npm run build    # confere os tipos e monta em dist/
 ```
 
 | Para mudar | Edite |
 |---|---|
-| Uma página ou guia da ajuda | `conteudo/pt/` e `conteudo/en/` (texto simples; os mesmos blocos nas duas línguas) |
-| A página inicial, menus e formulário | `textos.py`; a estrutura está em `inicio.html` |
+| Uma página ou guia da ajuda | `src/content/paginas/pt/` e `en/` (texto simples; os mesmos blocos nas duas línguas) |
+| Textos da página inicial, dos menus e do formulário | `src/textos.ts` |
+| A página inicial | `src/components/Inicio.astro`, a história em `Historia.astro` e o tucano em `src/tucano.ts` |
+| As amostras de pincel, vetor e camadas | `src/components/Oficina.tsx` |
+| As releases e o andamento | `src/andamento.ts` (e a data `ATUALIZADO`) |
 | As versões para baixar | `versoes.json` |
 | Endereço do site, envio do feedback e contato | `site.json` |
-| O visual | `estilo.css` |
-
-`montar.py` junta tudo em `dist/`, que é a pasta a publicar. Ela não vai para o histórico.
+| O visual e o movimento | `src/estilos/` |
 
 ## Branches e publicação
 
@@ -39,7 +42,7 @@ Acrescente a versão no começo de `versoes.json`. A mais nova ganha os botões;
 }]
 ```
 
-`sistema` é `windows`, `macos` ou `linux`. O montador recusa endereço sem `https`, SHA-256 incompleto e versões fora de ordem.
+`sistema` é `windows`, `macos` ou `linux`. A montagem recusa endereço sem `https`, SHA-256 incompleto e versões fora de ordem.
 
 ## Feedback
 
@@ -55,8 +58,10 @@ O pedido é um `POST` em JSON com `kind` (`problem`, `idea` ou `other`), `messag
 ## Regras
 
 - Só descreve o que o produto faz ou o que está no plano, sem datas prometidas.
-- As imagens `img/editor-*` e `img/passo-*` são capturas do aplicativo de verdade. Quando uma tela ou um atalho mudar, atualize a captura e o guia.
-- Nada de terceiros: sem rastreadores, fontes ou scripts de fora. A fonte é a Noto Sans, reduzida ao latim (SIL OFL 1.1, em `fonte/OFL.txt`).
+- As imagens `public/img/editor-*` e `public/img/passo-*` são capturas do aplicativo de verdade. Quando uma tela ou um atalho mudar, atualize a captura e o guia.
+- Nada de terceiros: sem rastreadores, fontes ou scripts de fora. As fontes são Gabarito e Noto Sans, servidas pelo próprio site (SIL OFL 1.1, em `public/licencas/`).
+- Todo movimento respeita quem pediu menos movimento no sistema, e a página funciona inteira sem ele.
+- Nada de atributo `style` no HTML: a política de segurança das páginas bloqueia.
 
 ## Falta
 

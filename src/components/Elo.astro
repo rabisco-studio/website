@@ -1,0 +1,8 @@
+---
+// Um link do texto. Os do próprio site são escritos em português e viram os da língua da página.
+import { alvo } from '../rotas';
+
+const { href, ...resto } = Astro.props as { href: string };
+---
+
+<a href={href.startsWith('/') ? alvo(href, Astro.locals.lingua) : href} {...resto}><slot /></a>

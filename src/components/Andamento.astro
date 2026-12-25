@@ -1,0 +1,34 @@
+---
+import { ATUALIZADO, conta, RELEASES } from '../andamento';
+import { dia } from '../dados';
+import { TEXTOS, type Lingua } from '../textos';
+import Medida from './Medida.astro';
+
+const lingua = Astro.locals.lingua as Lingua;
+const t = TEXTOS[lingua];
+const nomes = { pronto: t.an_pronto, fazendo: t.an_fazendo, falta: t.an_falta };
+const sinais = { pronto: 'M4 13l5 6L20 5', fazendo: 'M4 14q4-9 8-2t8-4', falta: 'M6 12h12' };
+---
+
+<p class="dica">{t.an_data.replace('{d}', dia(ATUALIZADO, lingua))}</p>
+{
+  RELEASES.map((r) => (
+    <section class="release" id={r.id} aria-labelledby={`${r.id}-h`}>
+      <div class="release-topo">
+        <h2 id={`${r.id}-h`}>{r[lingua].nome}</h2>
+        <p class="estado">{r[lingua].estado}</p>
+        <p>{r[lingua].detalhe}</p>
+        <p class="conta"><Medida partes={r.partes} />{conta(r, t.an_conta)}</p>
+      </div>
+      <ul class="partes">
+        {r.partes.map(([estado, pt, en]) => (
+          <li class={estado}>
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d={sinais[estado]} /></svg>
+            <span>{lingua === 'pt' ? pt : en}</span>
+            <span class="nome-estado">{nomes[estado]}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))
+}

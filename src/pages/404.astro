@@ -1,0 +1,15 @@
+---
+import PaginaBase from '../layouts/Pagina.astro';
+import { TEXTOS } from '../textos';
+
+const { pt, en } = TEXTOS;
+---
+
+<PaginaBase lingua="pt" titulo={`${pt.e404_t} | ${en.e404_t}`} resumo={pt.e404_p}>
+  <div class="titulo">
+    <div class="faixa"><h1>{pt.e404_t}</h1><p class="intro">{pt.e404_p}</p><p class="acoes"><a class="botao" href="/">{pt.e404_a}</a></p></div>
+  </div>
+  <div class="faixa corpo" lang="en">
+    <div class="texto"><h2>{en.e404_t}</h2><p>{en.e404_p}</p><p><a class="botao" href="/en/">{en.e404_a}</a></p></div>
+  </div>
+</PaginaBase>

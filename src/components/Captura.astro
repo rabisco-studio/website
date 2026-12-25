@@ -1,0 +1,6 @@
+---
+const { src, alt } = Astro.props as { src: string; alt: string };
+const arquivo = `/img/${src}-${Astro.locals.lingua}.webp`;
+---
+
+<a class="captura" href={arquivo}><img src={arquivo} width="1600" height="1000" alt={alt} loading="lazy" /></a>

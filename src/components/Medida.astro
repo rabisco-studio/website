@@ -1,0 +1,12 @@
+---
+// Um traço por parte: cheio quando está pronta, claro quando falta. O número vem escrito ao lado.
+import type { Release } from '../andamento';
+interface Props {
+  partes: Release['partes'];
+}
+const { partes } = Astro.props;
+---
+
+<svg class="medida" viewBox={`0 0 ${partes.length * 16} 24`} width={partes.length * 16} height="24" aria-hidden="true">
+  {partes.map(([estado], i) => <path class={estado} d={`M${i * 16 + 4} 20q5 -5 7 -16`}></path>)}
+</svg>
