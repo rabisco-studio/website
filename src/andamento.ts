@@ -19,8 +19,8 @@ export interface Release {
 export const RELEASES: Release[] = [
   {
     id: 'r1',
-    pt: { nome: '1. No seu computador', estado: 'Em testes', resumo: 'O editor completo, sem internet e sem conta.', detalhe: 'É o que você vê nas capturas deste site. O editor já funciona de ponta a ponta no Linux. Ele sai junto para os três sistemas, então o que segura o lançamento é o Windows e o macOS.' },
-    en: { nome: '1. On your computer', estado: 'In testing', resumo: 'The whole editor, with no internet and no account.', detalhe: 'This is what you see in the captures on this site. The editor already works end to end on Linux. It comes out for the three systems together, so what holds the launch is Windows and macOS.' },
+    pt: { nome: '1. No seu computador', estado: 'Em testes', resumo: 'O editor completo, sem internet e sem conta.', detalhe: 'É o que você vê nas capturas deste site. O instalador do Linux e o do macOS já passaram nos testes. O Rabisco sai junto para os três sistemas, então o que segura o lançamento é o Windows.' },
+    en: { nome: '1. On your computer', estado: 'In testing', resumo: 'The whole editor, with no internet and no account.', detalhe: 'This is what you see in the captures on this site. The Linux and macOS installers have already passed their tests. Rabisco comes out for the three systems together, so what holds the launch is Windows.' },
     partes: [
       ['pronto', 'Pintura com seis pincéis', 'Painting with six brushes'],
       ['pronto', 'Curvas, formas e texto em vetor', 'Vector curves, shapes and text'],
@@ -30,7 +30,7 @@ export const RELEASES: Release[] = [
       ['pronto', 'Gravação contínua e recuperação', 'Continuous saving and recovery'],
       ['pronto', 'Instalador do Linux', 'Linux installer'],
       ['fazendo', 'Instalador do Windows', 'Windows installer'],
-      ['fazendo', 'Instalador do macOS', 'macOS installer'],
+      ['pronto', 'Instalador do macOS', 'macOS installer'],
       ['fazendo', 'Enviar feedback pelo aplicativo', 'Sending feedback from the app'],
       ['falta', 'Testes com canetas e placas de vídeo variadas', 'Tests with a range of pens and graphics cards'],
     ],
