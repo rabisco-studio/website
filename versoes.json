@@ -1,1 +1,43 @@
-[]
+[
+  {
+    "versao": "1.0.0",
+    "data": "2026-12-25",
+    "notas": {
+      "pt": [
+        "Primeira versão do Rabisco: pintura e desenho vetorial no mesmo arquivo, sem conta e sem internet.",
+        "Seis pincéis com pressão da caneta, curvas, formas, texto, camadas, máscaras e filtros.",
+        "Abre PSD, OpenRaster, SVG, PNG, JPEG e WebP; exporta também em PDF.",
+        "Grava enquanto você desenha e recupera o documento depois de uma queda."
+      ],
+      "en": [
+        "The first version of Rabisco: painting and vector drawing in the same file, with no account and no internet.",
+        "Six brushes with pen pressure, curves, shapes, text, layers, masks and filters.",
+        "Opens PSD, OpenRaster, SVG, PNG, JPEG and WebP; also exports to PDF.",
+        "Saves while you draw and recovers the document after a crash."
+      ]
+    },
+    "arquivos": [
+      {
+        "sistema": "windows",
+        "nome": "rabisco-1.0.0-windows-x86_64.exe",
+        "url": "https://github.com/rabisco-studio/website/releases/download/r1.0/rabisco-1.0.0-windows-x86_64.exe",
+        "bytes": 18500686,
+        "sha256": "573b12dcc7838784cba80b92b8e9dfcff6fc4c01f101e6e0171c653c40ad9e55"
+      },
+      {
+        "sistema": "macos",
+        "nome": "rabisco-1.0.0-macos-universal.dmg",
+        "url": "https://github.com/rabisco-studio/website/releases/download/r1.0/rabisco-1.0.0-macos-universal.dmg",
+        "bytes": 45014252,
+        "sha256": "e11efd9f1ea6a0f653b1049797f7600f89270b82501eeecdbf48a834cd07315d"
+      },
+      {
+        "sistema": "linux",
+        "nome": "rabisco-1.0.0-linux-x86_64.tar.gz",
+        "url": "https://github.com/rabisco-studio/website/releases/download/r1.0/rabisco-1.0.0-linux-x86_64.tar.gz",
+        "bytes": 20999701,
+        "sha256": "e7512abebd9175602a0624ec7a01fb14e3745f43010ef7f73f3e2036e59b606e"
+      }
+    ]
+  }
+]

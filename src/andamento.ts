@@ -1,6 +1,6 @@
 // O que existe e o que falta em cada release, como está no repositório do aplicativo.
 // "pronto" é código escrito e testado; não quer dizer que a release já saiu.
-export const ATUALIZADO = '2026-12-24';
+export const ATUALIZADO = '2026-12-25';
 
 export type Estado = 'pronto' | 'fazendo' | 'falta';
 interface Texto {
@@ -19,8 +19,8 @@ export interface Release {
 export const RELEASES: Release[] = [
   {
     id: 'r1',
-    pt: { nome: '1. No seu computador', estado: 'Em testes', resumo: 'O editor completo, sem internet e sem conta.', detalhe: 'É o que você vê nas capturas deste site. O instalador do Linux e o do macOS já passaram nos testes. O Rabisco sai junto para os três sistemas, então o que segura o lançamento é o Windows.' },
-    en: { nome: '1. On your computer', estado: 'In testing', resumo: 'The whole editor, with no internet and no account.', detalhe: 'This is what you see in the captures on this site. The Linux and macOS installers have already passed their tests. Rabisco comes out for the three systems together, so what holds the launch is Windows.' },
+    pt: { nome: '1. No seu computador', estado: 'Lançada', resumo: 'O editor completo, sem internet e sem conta.', detalhe: 'É o que você vê nas capturas deste site. Saiu junto para Windows, macOS e Linux. As correções e os testes com mais aparelhos continuam.' },
+    en: { nome: '1. On your computer', estado: 'Released', resumo: 'The whole editor, with no internet and no account.', detalhe: 'This is what you see in the captures on this site. It came out for Windows, macOS and Linux together. Fixes and tests on more devices go on.' },
     partes: [
       ['pronto', 'Pintura com seis pincéis', 'Painting with six brushes'],
       ['pronto', 'Curvas, formas e texto em vetor', 'Vector curves, shapes and text'],
@@ -29,7 +29,7 @@ export const RELEASES: Release[] = [
       ['pronto', 'Importar e exportar', 'Import and export'],
       ['pronto', 'Gravação contínua e recuperação', 'Continuous saving and recovery'],
       ['pronto', 'Instalador do Linux', 'Linux installer'],
-      ['fazendo', 'Instalador do Windows', 'Windows installer'],
+      ['pronto', 'Instalador do Windows', 'Windows installer'],
       ['pronto', 'Instalador do macOS', 'macOS installer'],
       ['fazendo', 'Enviar feedback pelo aplicativo', 'Sending feedback from the app'],
       ['falta', 'Testes com canetas e placas de vídeo variadas', 'Tests with a range of pens and graphics cards'],
@@ -75,8 +75,8 @@ export const RELEASES: Release[] = [
   },
   {
     id: 'r5',
-    pt: { nome: '5. Mais fundo', estado: 'Em construção', resumo: 'Ferramentas para quem vive de desenhar.', detalhe: 'Uma parte foi adiantada e já está no editor em testes.' },
-    en: { nome: '5. Going deeper', estado: 'In progress', resumo: 'Tools for people who draw for a living.', detalhe: 'Part of it came early and is already in the editor being tested.' },
+    pt: { nome: '5. Mais fundo', estado: 'Em construção', resumo: 'Ferramentas para quem vive de desenhar.', detalhe: 'Uma parte foi adiantada e já está no editor.' },
+    en: { nome: '5. Going deeper', estado: 'In progress', resumo: 'Tools for people who draw for a living.', detalhe: 'Part of it came early and is already in the editor.' },
     partes: [
       ['pronto', 'Abrir arquivos PSD', 'Opening PSD files'],
       ['pronto', 'Camadas de ajuste e filtros editáveis', 'Adjustment layers and editable filters'],
