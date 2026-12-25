@@ -1,5 +1,5 @@
 {
   "endereco": "https://rabiscostudio.netlify.app",
-  "envio": "",
+  "envio": "/api/feedback",
   "contato": ""
 }

@@ -48,10 +48,16 @@ Acrescente a versão no começo de `versoes.json`. A mais nova ganha os botões;
 
 O aplicativo abre `/feedback/#v=1.0.0&os=Windows%2011&lang=pt` (ou `/en/feedback/…`). O que vem depois do `#` não chega ao site antes de a pessoa enviar (SPEC-041, no repositório `platform`).
 
-Com `"envio": ""` em `site.json`, o formulário aparece com o aviso de que ainda não está aberto, e o botão fica desligado. Para abrir, faltam duas coisas:
+`netlify/functions/feedback.ts` recebe em `/api/feedback`, confere tudo de novo (`netlify/feedback.ts`) e entrega a mensagem, em texto puro, na caixa de e-mail. São no máximo 5 envios por minuto de cada endereço de rede. No painel do Netlify, em **Environment variables**, ficam:
 
-1. um programa no mesmo domínio que receba as mensagens e as entregue na caixa de e-mail, com limite de envios e exclusão em até 12 meses;
-2. preencher `"envio"` (por exemplo, `/api/feedback`) e `"contato"`, o e-mail para pedidos de exclusão.
+| Variável | O que é |
+|---|---|
+| `FEEDBACK_EMAIL` | A caixa do Gmail que recebe |
+| `FEEDBACK_SENHA` | Uma senha de app dessa conta, nunca a senha da conta |
+
+Nenhuma das duas entra no repositório, que é público. Sem elas, a página diz "Não foi enviado" e mantém o texto. Com `"envio": ""` em `site.json`, o formulário fica fechado, com aviso. `"contato"` é opcional: um e-mail **público** para pedidos de exclusão; sem ele, o pedido é feito pelo próprio formulário.
+
+As mensagens precisam ser apagadas da caixa em até 12 meses. Isso é feito à mão: no Gmail, busque `subject:"[Rabisco]" older_than:1y`.
 
 O pedido é um `POST` em JSON com `kind` (`problem`, `idea` ou `other`), `message`, `version`, `system`, `email`, `lang` e `website`. Este último é a armadilha para robôs: se vier preenchido, descarte. Quem recebe precisa conferir tudo de novo e tratar a mensagem como texto, nunca como HTML. Resposta 2xx confirma; qualquer outra mostra "Não foi enviado" e mantém o texto.
 

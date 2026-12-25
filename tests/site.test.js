@@ -127,12 +127,13 @@ test('a versão nova vem primeiro e as antigas continuam', () => {
   assert.match(pagina(final, 'en/download'), /January 15, 2027/);
 });
 
-test('o envio de feedback só abre com destino e contato', () => {
+test('o envio de feedback só abre com destino, e diz como pedir a exclusão', () => {
   const botao = (m) => ler(join(m.dir, 'feedback/index.html')).querySelector('button[type=submit]');
   assert.ok(botao(previa).hasAttribute('disabled'));
   assert.match(pagina(previa, 'feedback'), /O envio ainda não está aberto/);
   assert.ok(!botao(final).hasAttribute('disabled'));
   assert.ok(pagina(final, 'feedback').includes('oi@exemplo.test'));
+  assert.match(pagina(previa, 'feedback'), /Para pedir a exclusão, envie outra mensagem/);
 });
 
 test('a prévia fica fora dos buscadores e a final entra', () => {
@@ -155,7 +156,6 @@ test('dados errados não montam', () => {
     [vazio, arquivo({ sistema: 'amiga' })],
     [vazio, VERSOES.toReversed()],
     [vazio, [{ ...v, notas: { pt: ['x'], en: [] } }]],
-    [{ ...vazio, envio: '/api/feedback' }, []],
     [{ ...ABERTO, envio: '//terceiro.test/f' }, []],
     [{ ...vazio, endereco: 'http://exemplo.test' }, []],
   ])
