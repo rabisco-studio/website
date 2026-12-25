@@ -32,13 +32,11 @@ const versoes = z
     return n.every((x, i) => i === 0 || x < n[i - 1]);
   }, 'versoes.json precisa ir da versão mais nova para a mais antiga, sem repetir');
 
-const site = z
-  .object({
-    endereco: z.union([z.literal(''), z.string().regex(/^https:\/\/[a-z0-9.-]+$/)]),
-    envio: z.union([z.literal(''), z.string().regex(/^\/[\w-][\w/-]*$/)]),
-    contato: z.union([z.literal(''), z.email()]),
-  })
-  .refine((s) => !s.envio || s.contato, 'para abrir o envio, preencha o contato para pedidos de exclusão');
+const site = z.object({
+  endereco: z.union([z.literal(''), z.string().regex(/^https:\/\/[a-z0-9.-]+$/)]),
+  envio: z.union([z.literal(''), z.string().regex(/^\/[\w-][\w/-]*$/)]),
+  contato: z.union([z.literal(''), z.email()]),
+});
 
 export const SITE = site.parse(ler(process.env.RABISCO_SITE ?? 'site.json'));
 export const VERSOES = versoes.parse(ler(process.env.RABISCO_VERSOES ?? 'versoes.json'));

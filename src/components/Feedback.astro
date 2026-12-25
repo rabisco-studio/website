@@ -33,7 +33,7 @@ const tipos = [['problem', t.fb_problem], ['idea', t.fb_idea], ['other', t.fb_ot
     <p id="fb-mail-h" class="dica" aria-live="polite">{t.fb_mail_h}</p>
   </div>
   <div class="armadilha" aria-hidden="true"><label>{t.fb_vazio}<input name="website" tabindex="-1" autocomplete="off" /></label></div>
-  <p>{t.fb_priv} {SITE.contato && t.fb_contato.replace('{c}', SITE.contato)}</p>
+  <p>{t.fb_priv} {SITE.contato ? t.fb_contato.replace('{c}', SITE.contato) : t.fb_exclusao}</p>
   <p id="fb-falha" class="erro" role="alert" hidden>{t.fb_fail}</p>
   <p><button class="botao" type="submit" disabled={!aberto}>{t.fb_send}</button></p>
 </form>

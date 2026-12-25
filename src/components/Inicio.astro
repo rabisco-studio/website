@@ -1,6 +1,7 @@
 ---
 import '../estilos/inicio.css';
 import { conta, RELEASES } from '../andamento';
+import { VERSOES } from '../dados';
 import { caminho } from '../rotas';
 import { TEXTOS, type Lingua } from '../textos';
 import Formatos from './Formatos.astro';
@@ -26,7 +27,7 @@ const textosOficina = Object.fromEntries(
     <h1>{t.h1}</h1>
     <p class="intro">{t.intro}</p>
     <p class="acoes"><a class="botao" href="#historia">{t.hr_a}</a><a class="botao vazado" href="#experimente">{t.hr_b}</a></p>
-    <p class="aviso">{t.aviso}</p>
+    <p class="aviso">{VERSOES[0] ? t.aviso_v.replace('{v}', VERSOES[0].versao) : t.aviso}</p>
   </div>
   <Tucano alt={t.alt_heroi} />
   <div class="estojo" data-estojo hidden>

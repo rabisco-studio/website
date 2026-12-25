@@ -17,12 +17,14 @@
     "@fontsource-variable/gabarito": "^5.3.1",
     "@fontsource-variable/noto-sans": "^5.3.1",
     "astro": "^7.5.3",
+    "nodemailer": "^11.1.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@types/node": "^26.6.12",
+    "@types/nodemailer": "^8.0.2",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "node-html-parser": "^9.0.23",
