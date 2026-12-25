@@ -1,0 +1,76 @@
+---
+import '@fontsource-variable/gabarito/wght.css';
+import '@fontsource-variable/noto-sans/wght.css';
+import '../estilos/base.css';
+import { SITE } from '../dados';
+import { caminho, MENU, type Pagina } from '../rotas';
+import { TEXTOS, type Lingua } from '../textos';
+
+interface Props {
+  /** Sem página (a 404), não há endereço para os buscadores. */
+  pagina?: Pagina;
+  lingua: Lingua;
+  titulo: string;
+  resumo: string;
+}
+const { pagina, lingua, titulo, resumo } = Astro.props;
+const t = TEXTOS[lingua];
+const outra: Lingua = lingua === 'pt' ? 'en' : 'pt';
+const publicada = SITE.endereco && pagina;
+const url = (x: Lingua) => SITE.endereco + caminho(pagina ?? 'inicio', x);
+const aqui = (p: Pagina) => (p === pagina ? 'page' : pagina?.startsWith(`${p}/`) ? 'true' : undefined);
+---
+
+<!doctype html>
+<html lang={t.lingua}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={resumo} />
+    <meta name="theme-color" content="#edae49" />
+    <link rel="icon" href="/icone.svg" type="image/svg+xml" />
+    {!publicada && <meta name="robots" content="noindex" />}
+    {
+      publicada && (
+        <>
+          <link rel="canonical" href={url(lingua)} />
+          <link rel="alternate" hreflang="pt-BR" href={url('pt')} />
+          <link rel="alternate" hreflang="en" href={url('en')} />
+          <link rel="alternate" hreflang="x-default" href={url('en')} />
+          <meta property="og:type" content="website" />
+          <meta property="og:url" content={url(lingua)} />
+          <meta property="og:title" content={titulo} />
+          <meta property="og:description" content={resumo} />
+          <meta property="og:image" content={`${SITE.endereco}/img/compartilhar.png`} />
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+          <meta property="og:image:alt" content={t.alt_heroi} />
+          <meta name="twitter:card" content="summary_large_image" />
+        </>
+      )
+    }
+  </head>
+  <body id="inicio">
+    <a class="pular" href="#conteudo">{t.pular}</a>
+    <header class="topo">
+      <a class="marca" href={caminho('inicio', lingua)}><img src="/icone.svg" alt="" width="36" height="36" />Rabisco</a>
+      <button class="abre-menu" type="button" popovertarget="menu" aria-label={t.abrir_menu}>
+        <svg viewBox="0 0 28 20" width="28" height="20" aria-hidden="true"><path d="M2 4q6-4 12 0t12 0M2 15q6-4 12 0t12 0"></path></svg>
+      </button>
+      <nav id="menu" popover aria-label={t.menu}>
+        {MENU.map((p) => <a href={caminho(p, lingua)} aria-current={aqui(p)}>{t[`m_${p}` as keyof typeof t]}</a>)}
+        <a class="lingua" href={caminho(pagina ?? 'inicio', outra)} lang={t.outra_lingua} hreflang={t.outra_lingua}>{t.outra_nome}</a>
+      </nav>
+    </header>
+    <main id="conteudo" tabindex="-1"><slot /></main>
+    <footer class="rodape">
+      <div class="faixa">
+        <a class="marca" href={caminho('inicio', lingua)}><img src="/icone.svg" alt="" width="36" height="36" />Rabisco</a>
+        <nav aria-label="Rabisco">{MENU.map((p) => <a href={caminho(p, lingua)}>{t[`m_${p}` as keyof typeof t]}</a>)}</nav>
+        <p>{t.rodape}</p>
+        <a href="#inicio">{t.topo}</a>
+      </div>
+    </footer>
+  </body>
+</html>

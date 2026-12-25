@@ -1,0 +1,68 @@
+---
+import { dia, SISTEMAS, VERSOES } from '../dados';
+import { TEXTOS, type Lingua } from '../textos';
+
+const lingua = (Astro.props.lingua ?? Astro.locals.lingua) as Lingua;
+const t = TEXTOS[lingua];
+const [nova, ...antigas] = VERSOES;
+const mega = (bytes: number) =>
+  new Intl.NumberFormat(lingua === 'pt' ? 'pt-BR' : 'en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(bytes / 1e6) + ' MB';
+const sistemas = Object.entries(SISTEMAS) as [keyof typeof SISTEMAS, string][];
+---
+
+{
+  !nova && (
+    <>
+      <h2 id="versao">{t.v_nada}</h2>
+      <p>{t.v_nada_p}</p>
+      <ul class="sistemas">
+        {sistemas.map(([s, nome]) => (
+          <li>
+            <h3>{nome}</h3>
+            <span>{t.v_prep}</span>
+            <p>{t[`v_${s}`]}</p>
+          </li>
+        ))}
+      </ul>
+    </>
+  )
+}
+{
+  nova && (
+    <>
+      <h2 id="versao">{t.v_atual.replace('{v}', nova.versao)}</h2>
+      <p>{t.v_data.replace('{d}', dia(nova.data, lingua))}</p>
+      <ul class="sistemas">
+        {nova.arquivos.map((a) => (
+          <li>
+            <h3>{SISTEMAS[a.sistema]}</h3>
+            <p><a class="botao" href={a.url}>{t.v_baixar.replace('{s}', SISTEMAS[a.sistema])}</a></p>
+            <p>{a.nome}, {mega(a.bytes)}</p>
+            <p class="codigo">SHA-256: <code>{a.sha256}</code></p>
+          </li>
+        ))}
+      </ul>
+      <h2 id="mudou">{t.v_novo}</h2>
+      <ul>{nova.notas[lingua].map((n) => <li>{n}</li>)}</ul>
+    </>
+  )
+}
+{
+  antigas.length > 0 && (
+    <>
+      <h2 id="anteriores">{t.v_antes}</h2>
+      <table>
+        <thead><tr><th scope="col">{t.v_versao}</th><th scope="col">{t.v_quando}</th><th scope="col">{t.v_arquivos}</th></tr></thead>
+        <tbody>
+          {antigas.map((v) => (
+            <tr>
+              <th scope="row">{v.versao}</th>
+              <td>{dia(v.data, lingua)}</td>
+              <td>{v.arquivos.map((a) => <a class="linha" href={a.url}>{SISTEMAS[a.sistema]}</a>)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
+  )
+}

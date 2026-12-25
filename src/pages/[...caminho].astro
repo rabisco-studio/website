@@ -1,0 +1,25 @@
+---
+import { getEntry } from 'astro:content';
+import Artigo from '../components/Artigo.astro';
+import Inicio from '../components/Inicio.astro';
+import PaginaBase from '../layouts/Pagina.astro';
+import { caminho, PAGINAS, type Pagina } from '../rotas';
+import { LINGUAS, TEXTOS, type Lingua } from '../textos';
+
+export const getStaticPaths = () =>
+  LINGUAS.flatMap((lingua) =>
+    PAGINAS.map((pagina) => ({
+      params: { caminho: caminho(pagina, lingua).replace(/^\/|\/$/g, '') || undefined },
+      props: { pagina, lingua },
+    })),
+  );
+
+const { pagina, lingua } = Astro.props as { pagina: Pagina; lingua: Lingua };
+const t = TEXTOS[lingua];
+const dados = pagina === 'inicio' ? { titulo: t.titulo, resumo: t.descricao } : (await getEntry('paginas', `${lingua}/${pagina}`))!.data;
+const titulo = dados.titulo.includes('Rabisco') ? dados.titulo : `${dados.titulo} | Rabisco`;
+---
+
+<PaginaBase {pagina} {lingua} {titulo} resumo={dados.resumo}>
+  {pagina === 'inicio' ? <Inicio {lingua} /> : <Artigo {pagina} {lingua} />}
+</PaginaBase>

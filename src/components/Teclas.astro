@@ -1,0 +1,6 @@
+---
+// O "+" separa as teclas, menos quando ele é a própria tecla.
+const teclas = (Astro.props.k as string).split(/(?<=.)\+(?=.)/);
+---
+
+<span class="teclas">{teclas.map((k, i) => <>{i > 0 && '+'}<kbd>{k}</kbd></>)}</span>

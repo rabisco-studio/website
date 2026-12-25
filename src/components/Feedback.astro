@@ -1,0 +1,48 @@
+---
+import { SITE } from '../dados';
+import { TEXTOS, type Lingua } from '../textos';
+
+const t = TEXTOS[(Astro.props.lingua ?? Astro.locals.lingua) as Lingua];
+const aberto = SITE.envio !== '';
+const tipos = [['problem', t.fb_problem], ['idea', t.fb_idea], ['other', t.fb_other]];
+---
+
+{!aberto && <p class="nota">{t.fb_fechado}</p>}
+<noscript><p class="nota">{t.fb_nojs}</p></noscript>
+<form class="feedback" novalidate data-envio={SITE.envio} data-enviando={t.fb_sending}>
+  <fieldset>
+    <legend>{t.fb_kind}</legend>
+    {tipos.map(([k, nome], i) => <label class="opcao"><input type="radio" name="kind" value={k} checked={i === 0} />{nome}</label>)}
+  </fieldset>
+  <div class="campo">
+    <label for="fb-msg">{t.fb_msg}</label>
+    <textarea id="fb-msg" rows="7" maxlength="5000" required aria-describedby="fb-msg-h" data-erro={t.fb_msg_e}></textarea>
+    <p id="fb-msg-h" class="dica" aria-live="polite">{t.fb_msg_h}</p>
+  </div>
+  <fieldset aria-describedby="fb-seen-h">
+    <legend>{t.fb_seen}</legend>
+    <p id="fb-seen-h" class="dica">{t.fb_seen_h}</p>
+    <div class="par">
+      <div class="campo"><label for="fb-ver">{t.fb_ver}</label><input id="fb-ver" maxlength="80" autocomplete="off" /></div>
+      <div class="campo"><label for="fb-os">{t.fb_os}</label><input id="fb-os" maxlength="80" autocomplete="off" /></div>
+    </div>
+  </fieldset>
+  <div class="campo">
+    <label for="fb-mail">{t.fb_mail}</label>
+    <input id="fb-mail" type="email" maxlength="254" autocomplete="email" aria-describedby="fb-mail-h" data-erro={t.fb_mail_e} />
+    <p id="fb-mail-h" class="dica" aria-live="polite">{t.fb_mail_h}</p>
+  </div>
+  <div class="armadilha" aria-hidden="true"><label>{t.fb_vazio}<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+  <p>{t.fb_priv} {SITE.contato && t.fb_contato.replace('{c}', SITE.contato)}</p>
+  <p id="fb-falha" class="erro" role="alert" hidden>{t.fb_fail}</p>
+  <p><button class="botao" type="submit" disabled={!aberto}>{t.fb_send}</button></p>
+</form>
+<div id="fb-feito" tabindex="-1" role="status" hidden>
+  <h2>{t.fb_done}</h2>
+  <p>{t.fb_done_p}</p>
+  <p><button class="botao" id="fb-outra" type="button">{t.fb_more}</button></p>
+</div>
+
+<script>
+  import '../scripts/feedback';
+</script>

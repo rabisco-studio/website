@@ -1,0 +1,21 @@
+---
+import { FORMATOS } from '../dados';
+import { TEXTOS, type Lingua } from '../textos';
+
+const t = TEXTOS[(Astro.props.lingua ?? Astro.locals.lingua) as Lingua];
+---
+
+<table class="formatos">
+  <caption>{t.fmt_cap}</caption>
+  <thead><tr><th scope="col">{t.fmt_formato}</th><th scope="col">{t.fmt_abre}</th><th scope="col">{t.fmt_salva}</th></tr></thead>
+  <tbody>
+    {
+      FORMATOS.map(([nome, ...faz]) => (
+        <tr>
+          <th scope="row">{nome}</th>
+          {faz.map((v) => <td class:list={{ nao: !v }}>{v ? t.sim : t.nao}</td>)}
+        </tr>
+      ))
+    }
+  </tbody>
+</table>

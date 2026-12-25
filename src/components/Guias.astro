@@ -1,0 +1,20 @@
+---
+import { getEntry } from 'astro:content';
+import { caminho, GUIAS } from '../rotas';
+import { TEXTOS, type Lingua } from '../textos';
+
+const lingua = (Astro.props.lingua ?? Astro.locals.lingua) as Lingua;
+const t = TEXTOS[lingua];
+const guias = await Promise.all(GUIAS.map(async (g) => ({ g, resumo: (await getEntry('paginas', `${lingua}/${g}`))!.data.resumo })));
+---
+
+<ul class="guias">
+  {
+    guias.map(({ g, resumo }) => (
+      <li>
+        <a href={caminho(g, lingua)}>{t[`g_${g.slice(6)}` as keyof typeof t]}</a>
+        <p>{resumo}</p>
+      </li>
+    ))
+  }
+</ul>
