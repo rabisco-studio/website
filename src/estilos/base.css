@@ -58,6 +58,21 @@ main:focus { outline: none; }
 .abre-menu { display: none; width: 48px; height: 48px; border: 0; border-radius: 50%; background: var(--tinta); place-items: center; cursor: pointer; }
 .abre-menu path { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; }
 
+/* Apoio pelo Ko-fi: no topo e antes do rodapé de toda página */
+.pede-cafe { order: 1; flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 6px 18px; border-radius: 999px; background: var(--vermelho); color: #fff; font: 700 1rem/1.15 var(--titulo); text-align: center; text-decoration: none; }
+.pede-cafe:hover { background: var(--tinta); }
+.topo .marca, .topo .marca img, .abre-menu { flex: none; }
+@media (min-width: 1021px) and (max-width: 1240px) {
+  .topo { gap: 14px; }
+  .topo nav { gap: 4px 14px; }
+  .topo nav a { font-size: 0.92rem; }
+  .pede-cafe { padding-inline: 14px; font-size: 0.92rem; }
+}
+.cafe { background: var(--creme); }
+.cafe .faixa { padding-block: clamp(40px, 5vw, 72px); }
+.cafe h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
+.cafe p { margin-top: 16px; }
+
 .rodape { background: var(--tinta); color: #dbe2ea; }
 .rodape .faixa { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; padding-block: 48px; }
 .rodape a { color: #fff; }
@@ -152,13 +167,16 @@ textarea { resize: vertical; }
   .release { grid-template-columns: minmax(0, 1fr); padding: 40px 0; }
   .guia, .sistemas { grid-template-columns: minmax(0, 1fr); }
   .indice ul { position: static; display: flex; flex-wrap: wrap; gap: 4px; }
-  .abre-menu { display: grid; }
+  .abre-menu { display: grid; order: 2; }
+  .pede-cafe { margin-left: auto; }
   .topo nav { display: none; position: fixed; inset: 72px 0 0; padding: 20px max(5vw, 20px) 28px; background: var(--creme); overflow-y: auto; flex-direction: column; gap: 0; }
   .topo nav:popover-open { display: flex; }
   .topo nav a { font: 700 1.6rem/1.2 var(--titulo); min-height: 56px; justify-content: flex-start; align-self: flex-start; }
   .rodape p { margin-left: 0; }
 }
 @media (max-width: 520px) {
+  .topo { gap: 10px; }
+  .pede-cafe { flex: 0 1 auto; padding-inline: 12px; font-size: 0.85rem; }
   .guias, .par { grid-template-columns: minmax(0, 1fr); }
   .texto table:not(.formatos) { font-size: 0.92rem; }
 }
@@ -167,4 +185,4 @@ textarea { resize: vertical; }
   @view-transition { navigation: none; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-delay: 0s !important; }
 }
-@media print { .topo, .rodape, .indice, .vizinhos { display: none; } }
+@media print { .topo, .cafe, .rodape, .indice, .vizinhos { display: none; } }
