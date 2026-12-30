@@ -68,6 +68,8 @@ main:focus { outline: none; }
   .topo nav a { font-size: 0.92rem; }
   .pede-cafe { padding-inline: 14px; font-size: 0.92rem; }
 }
+.kofi { flex: none; width: auto; height: 1.6em; margin-right: 0.5em; }
+@media (max-width: 359px) { .pede-cafe .kofi { display: none; } }
 .cafe { background: var(--creme); }
 .cafe .faixa { padding-block: clamp(40px, 5vw, 72px); }
 .cafe h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
