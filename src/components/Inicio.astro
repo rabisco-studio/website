@@ -4,6 +4,7 @@ import { conta, RELEASES } from '../andamento';
 import { VERSOES } from '../dados';
 import { caminho } from '../rotas';
 import { TEXTOS, type Lingua } from '../textos';
+import Cafe from './Cafe.astro';
 import Formatos from './Formatos.astro';
 import Historia from './Historia.astro';
 import Medida from './Medida.astro';
@@ -109,6 +110,10 @@ const textosOficina = Object.fromEntries(
     </ol>
     <p class="depois"><a class="seta" href={caminho('andamento', lingua)}>{t.mais_sobre}</a></p>
   </div>
+</section>
+
+<section class="cafe" aria-labelledby="cafe">
+  <div class="faixa"><Cafe lingua={lingua} /></div>
 </section>
 
 <section class="fim" aria-labelledby="fim-h">

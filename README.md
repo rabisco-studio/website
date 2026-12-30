@@ -72,3 +72,7 @@ O pedido é um `POST` em JSON com `kind` (`problem`, `idea` ou `other`), `messag
 ## Falta
 
 Ícone definitivo e, antes de abrir o feedback, a caixa de e-mail, o programa que recebe as mensagens e a revisão do texto de privacidade.
+
+## Apoio
+
+Se o Rabisco te ajudou, [me paga um café no Ko-fi](https://ko-fi.com/dudapbrt) ☕
