@@ -1,6 +1,6 @@
 // O que existe e o que falta em cada release, como está no repositório do aplicativo.
 // "pronto" é código escrito e testado; não quer dizer que a release já saiu.
-export const ATUALIZADO = '2026-12-29';
+export const ATUALIZADO = '2026-12-30';
 
 export type Estado = 'pronto' | 'fazendo' | 'falta';
 interface Texto {
