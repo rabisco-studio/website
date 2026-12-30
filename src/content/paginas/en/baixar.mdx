@@ -15,11 +15,11 @@ Rabisco does not have a Microsoft or Apple certificate yet, so Windows and macOS
 | macOS | A notice that the app was not opened | Close the notice, open **System Settings > Privacy & Security** and click **Open Anyway** |
 | Linux | No warning | Install it from the terminal, as shown below |
 
-On Linux, open a terminal in the folder of the downloaded file. The installation asks for no password, and Rabisco shows up in the application menu.
+On Linux, Rabisco needs glibc 2.35 or newer, as in Ubuntu 22.04 and Debian 12. Open a terminal in the folder of the downloaded file. The installation asks for no password, and Rabisco shows up in the application menu.
 
 ```bash
-tar -xzf rabisco-1.0.1-linux-x86_64.tar.gz
-sh rabisco-1.0.1-linux-x86_64/install.sh
+tar -xzf rabisco-1.1.0-linux-x86_64.tar.gz
+sh rabisco-1.1.0-linux-x86_64/install.sh
 ```
 
 ## How to check the file
@@ -38,4 +38,4 @@ Rabisco tells you when there is a new version and only installs it if you agree.
 
 ## Going back to an earlier version
 
-Earlier versions stay on this page. Before switching, use **File > Save as…** to keep a copy of important documents: an old version may not open a file saved by a newer one.
+Earlier versions stay on this page. Before switching, use **File > Save as…** to keep a copy of important documents: an old version may not open a file saved by a newer one. That is the case for 1.0.1 and 1.0.0, which do not open 1.1.0 documents.

@@ -1,6 +1,6 @@
 // O que existe e o que falta em cada release, como está no repositório do aplicativo.
 // "pronto" é código escrito e testado; não quer dizer que a release já saiu.
-export const ATUALIZADO = '2026-12-25';
+export const ATUALIZADO = '2026-12-29';
 
 export type Estado = 'pronto' | 'fazendo' | 'falta';
 interface Texto {
@@ -62,13 +62,13 @@ export const RELEASES: Release[] = [
   },
   {
     id: 'r4',
-    pt: { nome: '4. Em outras telas', estado: 'No papel', resumo: 'Tablets, celulares e navegador.', detalhe: 'O projeto está rascunhado. O código ainda não começou.' },
-    en: { nome: '4. On other screens', estado: 'On paper', resumo: 'Tablets, phones and the browser.', detalhe: 'The design is drafted. The code has not started.' },
+    pt: { nome: '4. Em outras telas', estado: 'No começo', resumo: 'Tablets, celulares e navegador.', detalhe: 'As telas já se adaptam ao tamanho da janela. Os aplicativos para cada aparelho ainda não começaram.' },
+    en: { nome: '4. On other screens', estado: 'Just started', resumo: 'Tablets, phones and the browser.', detalhe: 'Screens already adapt to the window size. The apps for each device have not started.' },
     partes: [
       ['falta', 'iPad e tablets Android', 'iPad and Android tablets'],
       ['falta', 'Celulares', 'Phones'],
       ['falta', 'Navegador', 'Browser'],
-      ['falta', 'Telas que se adaptam a cada tamanho', 'Screens that adapt to each size'],
+      ['pronto', 'Telas que se adaptam a cada tamanho', 'Screens that adapt to each size'],
       ['falta', 'Painéis personalizados', 'Custom panels'],
       ['falta', 'Mais idiomas e acessibilidade ampliada', 'More languages and wider accessibility'],
     ],
@@ -81,7 +81,7 @@ export const RELEASES: Release[] = [
       ['pronto', 'Abrir arquivos PSD', 'Opening PSD files'],
       ['pronto', 'Camadas de ajuste e filtros editáveis', 'Adjustment layers and editable filters'],
       ['pronto', 'Transformar imagem em vetor', 'Turning an image into vectors'],
-      ['falta', 'Tipografia avançada', 'Advanced typography'],
+      ['pronto', 'Tipografia avançada', 'Advanced typography'],
       ['falta', 'Editor de pincéis', 'Brush editor'],
       ['falta', 'Plugins', 'Plugins'],
       ['falta', 'Cores para impressão (CMYK)', 'Print colors (CMYK)'],

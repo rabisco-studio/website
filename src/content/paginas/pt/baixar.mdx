@@ -15,11 +15,11 @@ O Rabisco ainda não tem certificado da Microsoft nem da Apple. Por isso, o Wind
 | macOS | Um aviso de que o aplicativo não foi aberto | Feche o aviso, abra **Ajustes do Sistema > Privacidade e Segurança** e clique em **Abrir Mesmo Assim** |
 | Linux | Nenhum alerta | Instale pelo terminal, como abaixo |
 
-No Linux, abra um terminal na pasta do arquivo baixado. A instalação não pede senha, e o Rabisco aparece no menu de aplicativos.
+No Linux, o Rabisco precisa da glibc 2.35 ou mais nova, como no Ubuntu 22.04 e no Debian 12. Abra um terminal na pasta do arquivo baixado. A instalação não pede senha, e o Rabisco aparece no menu de aplicativos.
 
 ```bash
-tar -xzf rabisco-1.0.1-linux-x86_64.tar.gz
-sh rabisco-1.0.1-linux-x86_64/install.sh
+tar -xzf rabisco-1.1.0-linux-x86_64.tar.gz
+sh rabisco-1.1.0-linux-x86_64/install.sh
 ```
 
 ## Como conferir o arquivo
@@ -38,4 +38,4 @@ O Rabisco avisa quando há uma versão nova e só instala se você aceitar. A co
 
 ## Voltar a uma versão anterior
 
-As versões anteriores ficam nesta página. Antes de trocar, use **Arquivo > Salvar como…** para guardar uma cópia dos documentos importantes: uma versão antiga pode não abrir um arquivo salvo por uma mais nova.
+As versões anteriores ficam nesta página. Antes de trocar, use **Arquivo > Salvar como…** para guardar uma cópia dos documentos importantes: uma versão antiga pode não abrir um arquivo salvo por uma mais nova. É o caso da 1.0.1 e da 1.0.0, que não abrem documentos da 1.1.0.

@@ -1,5 +1,50 @@
 [
   {
+    "versao": "1.1.0",
+    "data": "2026-12-29",
+    "notas": {
+      "pt": [
+        "Paletas suas, seletor de cor em triângulo e outros quatro, e código da cor em HEX, RGB ou HSL.",
+        "Uma ferramenta para cada forma, e edição de pontos completa: inserir, cortar, unir, alinhar e encaixar.",
+        "Texto em caminho e dentro de formas, estilos, fontes variáveis e painel de glifos.",
+        "Paleta de comandos (Ctrl+K), menus no botão direito, barra de ferramentas e aparência ao seu gosto.",
+        "Novo documento com modelos por categoria e medidas em milímetros, centímetros ou polegadas.",
+        "Atenção: documentos salvos na 1.1.0 não abrem na 1.0.1. Ao abrir um documento antigo, o Rabisco guarda antes uma cópia do original."
+      ],
+      "en": [
+        "Your own palettes, a triangle color picker and four others, and color codes in HEX, RGB or HSL.",
+        "A tool for each shape, and full point editing: insert, cut, join, align and snap.",
+        "Text on a path and inside shapes, styles, variable fonts and a glyphs panel.",
+        "A command palette (Ctrl+K), right-click menus, and a toolbar and look you can make your own.",
+        "New document with presets by category and sizes in millimeters, centimeters or inches.",
+        "Note: documents saved in 1.1.0 do not open in 1.0.1. When it opens an old document, Rabisco first keeps a copy of the original."
+      ]
+    },
+    "arquivos": [
+      {
+        "sistema": "windows",
+        "nome": "rabisco-1.1.0-windows-x86_64.exe",
+        "url": "https://github.com/rabisco-studio/website/releases/download/r1.1/rabisco-1.1.0-windows-x86_64.exe",
+        "bytes": 18834369,
+        "sha256": "0f1de6d142c26981bf3dfcaced832fc8b49f2eb75592ab4949c79dfd7e4f7862"
+      },
+      {
+        "sistema": "macos",
+        "nome": "rabisco-1.1.0-macos-universal.dmg",
+        "url": "https://github.com/rabisco-studio/website/releases/download/r1.1/rabisco-1.1.0-macos-universal.dmg",
+        "bytes": 46280635,
+        "sha256": "47a3be45e1243ad35491aa0e875b8342397d63f6c0bd0d942dc8fa71696c65e4"
+      },
+      {
+        "sistema": "linux",
+        "nome": "rabisco-1.1.0-linux-x86_64.tar.gz",
+        "url": "https://github.com/rabisco-studio/website/releases/download/r1.1/rabisco-1.1.0-linux-x86_64.tar.gz",
+        "bytes": 21440649,
+        "sha256": "ccc0d7f783a4e44365c140cf48ea005ed62ad4e0d89666c1a362e4b20b4026e2"
+      }
+    ]
+  },
+  {
     "versao": "1.0.1",
     "data": "2026-12-25",
     "notas": {
