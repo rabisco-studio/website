@@ -77,4 +77,4 @@ O pedido é um `POST` em JSON com `kind` (`problem`, `idea` ou `other`), `messag
 
 Se o Rabisco te ajudou, [me paga um café no Ko-fi](https://ko-fi.com/dudapbrt) ☕
 
-Desenvolvido por [Maria Brito](https://dudabrito.netlify.app/)
+Desenvolvido por [Duda P. Brito](https://dudabrito.netlify.app/)
