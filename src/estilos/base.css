@@ -101,6 +101,7 @@ main:focus { outline: none; }
 .texto li + li { margin-top: 8px; }
 .texto li::marker { color: var(--azul); font-weight: 700; }
 .nota, .texto blockquote { margin-inline: 0; padding: 16px 20px; background: var(--creme); border-radius: 12px; }
+.nota > p + p { margin-top: 12px; }
 .captura img { border: 1px solid var(--linha); border-radius: 12px; transition: transform 0.4s var(--sai), box-shadow 0.4s var(--sai); }
 .captura:hover img { transform: scale(1.01); box-shadow: 0 18px 40px -20px rgb(27 36 48 / 0.45); }
 table { width: 100%; border-collapse: collapse; font-size: 1rem; }

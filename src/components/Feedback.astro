@@ -7,7 +7,15 @@ const aberto = SITE.envio !== '';
 const tipos = [['problem', t.fb_problem], ['idea', t.fb_idea], ['other', t.fb_other]];
 ---
 
-{!aberto && <p class="nota">{t.fb_fechado}</p>}
+{
+  !aberto && (
+    <div class="nota">
+      <p>{t.fb_fechado}</p>
+      <p>{t.fb_github}</p>
+      <p><a class="botao" href="https://github.com/rabisco-studio/website/issues/new" target="_blank" rel="noopener noreferrer">{t.fb_github_a}</a></p>
+    </div>
+  )
+}
 <noscript><p class="nota">{t.fb_nojs}</p></noscript>
 <form class="feedback" novalidate data-envio={SITE.envio} data-enviando={t.fb_sending}>
   <fieldset>
