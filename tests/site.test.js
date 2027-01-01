@@ -131,6 +131,8 @@ test('o envio de feedback só abre com destino, e diz como pedir a exclusão', (
   const botao = (m) => ler(join(m.dir, 'feedback/index.html')).querySelector('button[type=submit]');
   assert.ok(botao(previa).hasAttribute('disabled'));
   assert.match(pagina(previa, 'feedback'), /O envio ainda não está aberto/);
+  assert.match(pagina(previa, 'feedback'), /rabisco-studio\/website\/issues\/new/);
+  assert.doesNotMatch(pagina(final, 'feedback'), /issues\/new/);
   assert.ok(!botao(final).hasAttribute('disabled'));
   assert.ok(pagina(final, 'feedback').includes('oi@exemplo.test'));
   assert.match(pagina(previa, 'feedback'), /Para pedir a exclusão, envie outra mensagem/);

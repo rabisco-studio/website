@@ -55,7 +55,7 @@ O aplicativo abre `/feedback/#v=1.0.0&os=Windows%2011&lang=pt` (ou `/en/feedback
 | `FEEDBACK_EMAIL` | A caixa do Gmail que recebe |
 | `FEEDBACK_SENHA` | Uma senha de app dessa conta, nunca a senha da conta |
 
-Nenhuma das duas entra no repositório, que é público. Sem elas, a página diz "Não foi enviado" e mantém o texto. Com `"envio": ""` em `site.json`, o formulário fica fechado, com aviso. `"contato"` é opcional: um e-mail **público** para pedidos de exclusão; sem ele, o pedido é feito pelo próprio formulário.
+Nenhuma das duas entra no repositório, que é público. Sem elas, a página diz "Não foi enviado" e mantém o texto. Com `"envio": ""` em `site.json`, o formulário fica fechado, com aviso e um link para as Issues deste repositório. `"contato"` é opcional: um e-mail **público** para pedidos de exclusão; sem ele, o pedido é feito pelo próprio formulário.
 
 As mensagens precisam ser apagadas da caixa em até 12 meses. Isso é feito à mão: no Gmail, busque `subject:"[Rabisco]" older_than:1y`.
 
