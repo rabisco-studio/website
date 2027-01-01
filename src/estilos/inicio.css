@@ -149,6 +149,9 @@
 .arquivo dt { font: 700 1.5rem/1.2 var(--titulo); }
 .arquivo dd { margin-top: 6px; max-width: 42ch; }
 .arquivo h3 { margin-bottom: 16px; }
+.ideal h2 + p { margin-top: 24px; font-size: 1.2rem; }
+.ideal .acoes { margin-top: 28px; }
+.ideal dl { margin-top: 0; }
 
 .caminho { background: var(--papel); overflow: clip; }
 .trilha { width: 100%; margin-top: 48px; overflow: visible; }
